@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # FreeCAD 构建/运行脚本(系统工具链,默认 clang,不使用 pixi/conda)
-set -euo pipefail
+set -euxo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"   # 保证任意 CWD 下都以仓库根为基准
 
@@ -51,7 +51,8 @@ case "${1:-}" in
         # 防止在旧编译器配置过的构建目录上直接换编译器(CMake 缓存与新编译器不匹配会导致报错)
         CACHE="$BUILD_DIR/CMakeCache.txt"
         if [[ -f "$CACHE" ]]; then
-            CACHED_CXX=$(grep -E '^CMAKE_CXX_COMPILER:FILEPATH=' "$CACHE" | cut -d= -f2)
+            # CMake 可能将编译器路径缓存为 FILEPATH 或 STRING。
+            CACHED_CXX=$(sed -n 's/^CMAKE_CXX_COMPILER:[^=]*=//p' "$CACHE")
             if [[ -n "$CACHED_CXX" ]] \
                 && { [[ "$TOOLCHAIN" == clang && "$CACHED_CXX" != *clang* ]] \
                   || [[ "$TOOLCHAIN" == gcc  && "$CACHED_CXX" == *clang* ]]; }; then
