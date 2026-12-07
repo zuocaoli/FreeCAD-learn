@@ -49,7 +49,6 @@ class BIM_Setup:
             self.form.raise_()
             return
 
-        TARGETVERSION = 0.19
         TECHDRAWDIMFACTOR = 0.16  # How many times TechDraw dim arrows are smaller than Draft
 
         from PySide import QtGui
@@ -75,35 +74,11 @@ class BIM_Setup:
         self.form.labelMissingWorkbenches.hide()
         self.form.labelIfcOpenShell.hide()
         self.form.labelSnapTip.hide()
-        self.form.labelVersion.hide()
         m = []
         try:
             import RebarTools
         except ImportError:
             m.append("Reinforcement")
-        # disabled as WebTools can currentyl not be installed because of WebGui dependency
-        # try:
-        #    import BIMServer
-        # except ImportError:
-        #    m.append("WebTools")
-        if sys.version_info.major < 3:
-            try:
-                import CommandsFrame
-            except ImportError:
-                m.append("Flamingo")
-        else:
-            try:
-                import CFrame
-            except ImportError:
-                m.append("Dodo")
-        try:
-            import FastenerBase
-        except ImportError:
-            m.append("Fasteners")
-        try:
-            import report
-        except ImportError:
-            m.append("Reporting")
         try:
             import ifcopenshell
         except ImportError:
@@ -130,10 +105,10 @@ class BIM_Setup:
             t = (
                 translate(
                     "BIM",
-                    "Some additional workbenches are not installed, that extend BIM functionality:",
+                    "Some additional workbenches that extend BIM functionality are not installed:",
                 )
                 + " <b>"
-                + ",".join(m)
+                + ", ".join(m)
                 + "</b>. "
                 + translate("BIM", "Install them from menu Tools -> Addon Manager.")
             )
@@ -148,13 +123,6 @@ class BIM_Setup:
             == "111111111101111"
         ):
             self.form.labelSnapTip.show()
-        version = float(str(FreeCAD.Version()[0]) + "." + str(FreeCAD.Version()[1]))
-        if version < TARGETVERSION:
-            t = self.form.labelVersion.text
-            self.form.labelVersion.text = t.replace("%1", str(version)).replace(
-                "%2", str(TARGETVERSION)
-            )
-            self.form.labelVersion.show()
 
         # show dialog and exit if cancelled
         FreeCADGui.BIMSetupDialog = True  # this is there to be easily detected by the BIM tutorial
