@@ -1,0 +1,11 @@
+{
+  "generatedBy": "merge-subdomain-graphs.py",
+  "output": {
+    "nodes": 30404,
+    "edges": 63929,
+    "layers": 10,
+    "tourSteps": 14
+  },
+  "recoveredStructuralEdges": 0,
+  "droppedEdges": []
+}

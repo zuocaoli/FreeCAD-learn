@@ -1,0 +1,157 @@
+# .understandignore — patterns for files/dirs to exclude from analysis
+# Syntax: same as .gitignore (globs, # comments, ! negation, trailing / for dirs)
+# Lines below are suggestions — uncomment to activate.
+# Use ! prefix to force-include something excluded by defaults.
+#
+# Built-in defaults (always excluded unless negated):
+#   node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
+#
+
+# --- From .gitignore (uncomment to exclude) ---
+
+# .*
+# !*.gitattributes
+# !*.gitignore
+# !/.clang-format
+# !/.clang-tidy
+# !/.git-blame-ignore-revs
+# !/.gitattributes
+# !/.github/
+# !/.gitignore
+# !/.gitmodules
+# !/.packit.yaml
+# !/.pre-commit-config.yaml
+# !/.pylintrc
+# !/contrib/.vscode/
+# *.clangd
+# *.DS_Store
+# *.dep
+# *.exp
+# *.kdev4
+# *.lib
+# *.manifest
+# *.o
+# *.obj
+# *.orig
+# *.output
+# *.pch
+# *.pyc
+# *.vcproj
+# *.db
+# *qrc.depends
+# *~
+# BuildLog.htm
+# CMakeCache.txt
+# CMakeFiles/
+# CMakeLists.txt.user
+# Makefile
+# cmake_install.cmake
+# config.h
+# install_manifest.txt
+# moc_*.cpp
+# qrc_*.cpp
+# ui_*.h
+# /.vscode/
+# /ALL_BUILD.dir/
+# /Mod/
+# /ZERO_CHECK.dir/
+# /bin/
+# /build-*/
+# /build/
+# /cmake-build*/
+# /conda/environment.yml
+# /doc/
+# /lib/
+# /src/Tools/offlinedoc/*.txt
+# /src/Tools/offlinedoc/localwiki/
+# /src/Mod/CAM/research/
+# /src/3rdParty/Clipper2/Clipper2Lib/include/clipper2/clipper.version.h
+# *_rc.py
+# *_rc.rcc
+# tags
+# /CMakeUserPresets.json
+# Testing
+# compile_commands.json
+# *.sublime-project
+# *.sublime-workspace
+# files_to_translate.txt
+# src/Tools/freecad.zip
+# tsupdate_stderr.log
+# tsupdate_stdout.log
+# *.egg-info
+# .pixi
+
+# --- Detected directories (uncomment to exclude) ---
+
+tests/
+
+# --- Test file patterns (uncomment to exclude) ---
+
+# JS / TS
+# *.test.*
+# *.spec.*
+# *.snap
+# C# / .NET
+# **/*Tests.cs
+# **/*Test.cs
+# **/*Fixture.cs
+# **/*.Tests.csproj
+# Java / Kotlin
+# **/src/test/**
+# **/*Test.java
+# **/*IT.java
+# **/*Spec.kt
+# Go
+# **/*_test.go
+# C++
+**/*_test.cc
+**/*_test.cpp
+**/*_test.cxx
+**/*Test.cc
+**/*Test.cpp
+**/*_unittest.cc
+**/*_unittest.cpp
+**/*_browsertest.cc
+**/*_benchmark.cc
+**/*Benchmark.cpp
+# Python
+**/test_*.py
+**/*_test.py
+**/tests.py
+**/conftest.py
+# Rust
+# **/tests.rs
+# **/test_*.rs
+# **/*_test.rs
+# **/bench_*.rs
+# **/*_bench.rs
+# Ruby
+# **/*_spec.rb
+# **/*_test.rb
+# **/test_*.rb
+# **/spec_helper.rb
+# **/test_helper.rb
+# **/rails_helper.rb
+
+# --- User personal study notes (not part of codebase analysis) ---
+# Exclude ALL Chinese-named paths (personal notes, not project code)
+**/*[一-龥]*
+# Known top-level note directories (kept explicit for clarity)
+单位系统/
+架构图/
+表达式引擎/
+# Personal note directories relocated/added 2026-08-26 — never index
+__NOTES__/
+参数编辑/
+
+# --- Qt translation files (added 2026-09-03, plan A of incremental update) ---
+# Crowdin-synced .ts XML translations were previously misdetected as TypeScript;
+# .qm are binary compiled translations. Neither is code to analyze.
+**/translations/*.ts
+**/Language/*.ts
+*.qm
+# --- Root-level non-src paths — excluded from all analysis (added 2026-09-04) ---
+# User wants the knowledge graph to cover ONLY the src/ tree.
+/*
+!/.understandignore
+!/src/
